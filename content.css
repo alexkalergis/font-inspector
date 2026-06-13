@@ -1,0 +1,342 @@
+/* ── Font Inspector ── */
+
+/* Highlight on hover */
+.fi-highlight {
+  outline: 2px solid rgba(99, 102, 241, 0.6) !important;
+  outline-offset: 2px !important;
+  cursor: crosshair !important;
+  transition: outline-color 0.15s ease !important;
+}
+
+.fi-highlight:hover {
+  outline-color: rgba(168, 85, 247, 0.9) !important;
+}
+
+/* ── Hover Badge (mini label) ── */
+.fi-badge {
+  position: fixed;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #111113;
+  border: 1px solid #2a2a2e;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  color: #e0e0e0 !important;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.fi-badge.fi-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fi-badge-font {
+  font-weight: 600 !important;
+  color: #fff !important;
+}
+
+.fi-badge-sep {
+  color: #444 !important;
+  font-size: 10px !important;
+}
+
+.fi-badge-size,
+.fi-badge-weight {
+  color: #999 !important;
+  font-size: 11px !important;
+}
+
+.fi-badge-cta {
+  color: #a78bfa !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  margin-left: 4px;
+  padding-left: 8px;
+  border-left: 1px solid #2a2a2e;
+}
+
+/* ── Full Detail Panel ── */
+.fi-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  background: #111113;
+  border: 1px solid #2a2a2e;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 280px;
+  max-width: 340px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: #e0e0e0 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fi-tooltip.fi-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.fi-tooltip.fi-pinned {
+  pointer-events: auto;
+}
+
+/* Header */
+.fi-tooltip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.fi-font-name {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.fi-close-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: none;
+  background: #222;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.fi-close-btn:hover {
+  background: #333;
+  color: #ccc;
+}
+
+/* Font preview */
+.fi-preview {
+  background: #1a1a1e;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fi-preview-text {
+  font-size: 22px !important;
+  color: #fff !important;
+}
+
+/* Property grid */
+.fi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.fi-prop {
+  background: #161618;
+  border-radius: 8px;
+  padding: 8px 10px;
+  transition: background 0.15s;
+}
+
+.fi-prop:hover {
+  background: #1e1e22;
+}
+
+.fi-prop-label {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666 !important;
+  margin-bottom: 3px !important;
+}
+
+.fi-prop-value {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #ccc !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fi-prop-value.fi-mono {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace !important;
+  font-size: 12px !important;
+}
+
+/* Color swatch */
+.fi-color-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fi-color-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+/* Download buttons */
+.fi-download-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.fi-download-btn,
+.fi-download-all-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  padding: 9px 6px;
+  border: 1px solid #2a2a2e;
+  border-radius: 8px;
+  background: #161618;
+  color: #a78bfa;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.fi-download-btn:hover,
+.fi-download-all-btn:hover {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: #fff;
+  border-color: transparent;
+}
+
+.fi-download-btn.fi-download-success,
+.fi-download-all-btn.fi-download-success {
+  background: #059669;
+  color: #fff;
+  border-color: transparent;
+}
+
+.fi-download-btn.fi-download-unavailable,
+.fi-download-all-btn.fi-download-unavailable {
+  background: #333;
+  color: #777;
+  border-color: transparent;
+  cursor: default;
+}
+
+/* Copy hint */
+.fi-copy-hint {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 10px !important;
+  color: #444 !important;
+}
+
+/* Copied toast */
+.fi-copied {
+  position: fixed;
+  z-index: 2147483647;
+  background: #6366f1;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.fi-copied.fi-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Feedback area ── */
+.fi-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #1a1a1e;
+  border-radius: 8px;
+  border: 1px solid #2a2a2e;
+}
+
+.fi-feedback-text {
+  font-size: 11px !important;
+  color: #888 !important;
+  line-height: 1.5 !important;
+  margin-bottom: 8px;
+}
+
+.fi-feedback-success {
+  font-size: 11px !important;
+  color: #34d399 !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+
+.fi-replica-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #3b3b40;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+  color: #a78bfa !important;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.fi-replica-btn:hover {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: #fff !important;
+  border-color: transparent;
+}
+
+.fi-replica-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

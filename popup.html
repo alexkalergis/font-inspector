@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 300px;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .header p {
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #222;
+      margin: 16px 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .toggle-desc {
+      font-size: 11px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #333;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 11px;
+      color: #555;
+      margin-top: 16px;
+    }
+
+    kbd {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 11px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">F</div>
+    <div>
+      <h1>Font Inspector</h1>
+      <p>Hover any text to inspect its font</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="toggle-row">
+    <div>
+      <div class="toggle-label">Inspector Mode</div>
+      <div class="toggle-desc">Activate hover-to-inspect</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggleInspector">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="toggle-row">
+    <div>
+      <div class="toggle-label">Pin Tooltip</div>
+      <div class="toggle-desc">Click to pin the info panel</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="togglePin" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="shortcut-hint">
+    Press <kbd>Alt</kbd> + <kbd>F</kbd> to toggle on page
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
